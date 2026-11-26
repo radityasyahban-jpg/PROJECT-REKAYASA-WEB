@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -81,6 +80,8 @@
             }
         }
     </style>
+
+    @yield('styles')
 </head>
 
 <body>
@@ -118,6 +119,11 @@
         <a href="{{ route('admin.projects.index') }}"
            class="{{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
             Data Project
+        </a>
+
+        <a href="{{ route('admin.users.index') }}"
+           class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+            Data Users
         </a>
     </div>
 

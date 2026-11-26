@@ -66,6 +66,16 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('projects', AdminProjectController::class)
         ->except(['show']);
 
+    // Data Users
+    Route::get('/users', function () {
+        $user = auth()->user();
+
+        $user->tokens()->where('name', 'admin-ajax')->delete();
+        $token = $user->createToken('admin-ajax')->plainTextToken;
+
+        return view('admin.users.index', compact('token'));
+    })->name('users.index');
+
     // Logout
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('logout');
